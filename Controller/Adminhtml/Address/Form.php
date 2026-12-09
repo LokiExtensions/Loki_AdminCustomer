@@ -1,0 +1,43 @@
+<?php declare(strict_types=1);
+
+namespace Loki\AdminCustomer\Controller\Adminhtml\Address;
+
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
+use Magento\Customer\Api\CustomerRepositoryInterface;
+use Magento\Framework\App\Action\HttpGetActionInterface;
+use Magento\Framework\Controller\ResultInterface;
+use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\View\Result\Page;
+
+class Form extends Action implements HttpGetActionInterface
+{
+    public const ADMIN_RESOURCE = 'Magento_Customer::manage';
+
+    public function __construct(
+        Context $context,
+        private readonly CustomerRepositoryInterface $customerRepository,
+    ) {
+        parent::__construct($context);
+    }
+
+    public function execute(): ResultInterface
+    {
+        try {
+            $customer = $this->customerRepository->getById((int)$this->getRequest()->getParam('parent_id'));
+        } catch (NoSuchEntityException) {
+            $this->messageManager->addErrorMessage(__('There is no customer with such id.'));
+            return $this->resultRedirectFactory->create()->setPath('loki_customer/index/index');
+        }
+
+        $isNew = (int)$this->getRequest()->getParam('entity_id') < 1;
+
+        /** @var Page $resultPage */
+        $resultPage = $this->resultFactory->create('page');
+        $resultPage->setActiveMenu('Loki_AdminCustomer::customers');
+        $resultPage->getConfig()->getTitle()->prepend(trim($customer->getFirstname().' '.$customer->getLastname()));
+        $resultPage->getConfig()->getTitle()->prepend((string)($isNew ? __('Add New Address') : __('Edit Address')));
+
+        return $resultPage;
+    }
+}

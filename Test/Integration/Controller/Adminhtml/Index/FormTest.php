@@ -1,0 +1,52 @@
+<?php declare(strict_types=1);
+
+namespace Loki\AdminCustomer\Test\Integration\Controller\Adminhtml\Index;
+
+use Magento\Customer\Test\Fixture\Customer as CustomerFixture;
+use Magento\TestFramework\Fixture\DataFixture;
+use Magento\TestFramework\Fixture\DataFixtureStorageManager;
+use Magento\TestFramework\Fixture\DbIsolation;
+use Magento\TestFramework\TestCase\AbstractBackendController;
+
+/**
+ * @magentoAppArea adminhtml
+ */
+class FormTest extends AbstractBackendController
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->resource = 'Magento_Customer::manage';
+        $this->uri = 'backend/loki_customer/index/form';
+    }
+
+    #[DbIsolation(true)]
+    #[DataFixture(CustomerFixture::class, ['firstname' => 'Lokiform', 'email' => 'loki-form@example.com'], 'customer')]
+    public function testFormRendersTheCustomerFormWithItsAddresses(): void
+    {
+        $customer = DataFixtureStorageManager::getStorage()->get('customer');
+        $this->dispatch($this->uri.'/id/'.$customer->getId());
+
+        $this->assertSame(200, $this->getResponse()->getHttpResponseCode());
+        $body = (string)$this->getResponse()->getBody();
+        $this->assertStringContainsString('LokiAdminUiFormComponent', $body);
+        $this->assertStringContainsString('data-name="customer__firstname"', $body);
+        $this->assertStringContainsString('customer[firstname]', html_entity_decode($body));
+        $this->assertStringContainsString('Lokiform', $body);
+        $this->assertStringContainsString('Save and Continue Edit', $body);
+        $this->assertStringContainsString('Delete Customer', $body);
+        $this->assertStringContainsString('name="namespace" value="customer_address_listing"', $body);
+        $this->assertStringContainsString('Add New Address', $body);
+        $this->assertStringContainsString('loki_customer/address/form/parent_id/'.$customer->getId().'/', $body);
+    }
+
+    public function testNewCustomerFormHasNoAddresses(): void
+    {
+        $this->dispatch($this->uri);
+
+        $body = (string)$this->getResponse()->getBody();
+        $this->assertStringContainsString('data-name="customer__email"', $body);
+        $this->assertStringNotContainsString('customer_address_listing', $body);
+        $this->assertStringNotContainsString('Delete Customer', $body);
+    }
+}
