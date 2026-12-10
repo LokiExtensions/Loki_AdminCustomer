@@ -35,7 +35,8 @@ class Form extends Action implements HttpGetActionInterface
         /** @var Page $resultPage */
         $resultPage = $this->resultFactory->create('page');
         $resultPage->setActiveMenu('Loki_AdminCustomer::customers');
-        $resultPage->getConfig()->getTitle()->prepend(trim($customer->getFirstname().' '.$customer->getLastname(), " \n\r\t\v\x00"));
+        $customerName = trim($customer->getFirstname().' '.$customer->getLastname(), " \n\r\t\v\x00");
+        $resultPage->getConfig()->getTitle()->prepend($customerName);
         $resultPage->getConfig()->getTitle()->prepend((string)($isNew ? __('Add New Address') : __('Edit Address')));
 
         return $resultPage;
