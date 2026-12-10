@@ -31,7 +31,7 @@ class Form extends Action implements HttpGetActionInterface
         if ($customerId > 0) {
             try {
                 $customer = $this->customerRepository->getById($customerId);
-                $title = trim($customer->getFirstname().' '.$customer->getLastname());
+                $title = trim($customer->getFirstname().' '.$customer->getLastname(), " \n\r\t\v\x00");
             } catch (NoSuchEntityException) {
                 $this->messageManager->addErrorMessage(__('Something went wrong while editing the customer.'));
                 return $this->resultRedirectFactory->create()->setPath('*/*/index');
