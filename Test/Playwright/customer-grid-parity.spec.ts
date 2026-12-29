@@ -1,40 +1,30 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/fixtures';
 import {readFileSync} from 'node:fs';
 import {adminLogin, gotoMenuLink} from './helpers/admin';
 import {
     coreRowIds,
     coreRowTexts,
-    createMarker,
     lokiGrid,
     lokiRowIds,
     lokiRowTexts,
     lokiSearch,
     lokiUpdate,
-    resetBookmarks,
     waitForLokiGrid,
 } from './helpers/grid';
-import {cleanupCustomers, getCustomers, seedCustomers} from './helpers/customer';
+import {getCustomers, seedCustomers} from './helpers/customer';
 
 const NAMESPACE = 'customer_listing';
-
-test.describe.configure({mode: 'serial'});
 
 test.describe('Loki customers grid has parity with the core customer_listing', () => {
     let marker = '';
     let ids: string[] = [];
 
-    test.beforeEach(async ({page}) => {
-        marker = createMarker();
-        resetBookmarks(NAMESPACE);
-        ids = seedCustomers(marker, 3);
-        await adminLogin(page);
+    test.beforeEach(async ({page, fixture}) => {
+        marker = fixture.marker;
+        ids = seedCustomers(marker, 3, fixture.scope);
+        await adminLogin(page, fixture.admin);
         await gotoMenuLink(page, 'loki_customer/index/index/');
         await waitForLokiGrid(page);
-    });
-
-    test.afterEach(() => {
-        cleanupCustomers(marker);
-        resetBookmarks(NAMESPACE);
     });
 
     test('a search shows the same rows and cells as the core grid', async ({page}) => {
@@ -48,7 +38,7 @@ test.describe('Loki customers grid has parity with the core customer_listing', (
         expect(await coreRowTexts(page, NAMESPACE, 0)).toEqual(lokiTexts);
     });
 
-    test('the mass action "Assign a Customer Group" posts its sub-action to the core controller', async ({page}) => {
+    test('the mass action "Assign a Customer Group" posts its sub-action to the core controller', async ({page, fixture}) => {
         await lokiSearch(page, marker);
         await lokiGrid(page).locator(`input[data-row-id="${ids[0]}"]`).click();
         await lokiGrid(page).locator(`input[data-row-id="${ids[1]}"]`).click();
@@ -59,13 +49,14 @@ test.describe('Loki customers grid has parity with the core customer_listing', (
             confirmMessage = dialog.message();
             dialog.accept();
         });
-        await lokiGrid(page).locator('.action-submenu li').filter({hasText: 'Retailer'}).click();
+        await lokiGrid(page).locator('.action-submenu li').filter({hasText: fixture.targetGroupName}).click();
 
         await expect(page.getByText('A total of 2 record(s) were updated.')).toBeVisible();
         expect(confirmMessage).toBe('Are you sure to assign selected customers to new group?');
         await expect(page).toHaveURL(/loki_customer\/index\/index/);
         const customers = getCustomers(marker);
-        expect([customers[ids[0]].group, customers[ids[1]].group, customers[ids[2]].group]).toEqual(['3', '3', '1']);
+        expect([customers[ids[0]].group, customers[ids[1]].group, customers[ids[2]].group])
+            .toEqual([fixture.targetGroupId, fixture.targetGroupId, fixture.scope.groupId]);
     });
 
     test('inline editing a tax/VAT number is saved by the core controller', async ({page}) => {

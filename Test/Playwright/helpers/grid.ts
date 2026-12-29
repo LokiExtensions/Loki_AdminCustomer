@@ -1,13 +1,13 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
-import {sql} from './admin';
+import {entityId, sql, sqlValue} from './admin';
 
 export function createMarker(): string {
     return 'lokiqa' + randomBytes(5).toString('hex').replace(/[0-9]/g, c => 'ghijklmnop'[Number(c)]);
 }
 
-export function resetBookmarks(namespace: string): void {
-    sql(`DELETE FROM ui_bookmark WHERE namespace = '${namespace}'`);
+export function resetBookmarks(namespace: string, adminId: string): void {
+    sql(`DELETE FROM ui_bookmark WHERE namespace = ${sqlValue(namespace)} AND user_id = ${entityId(adminId)}`);
 }
 
 export function sqlRows(query: string): string[][] {
@@ -51,7 +51,7 @@ export async function lokiUpdate(page: Page, action: () => Promise<unknown>): Pr
     );
     await action();
     expect((await response).status()).toBe(200);
-    await page.waitForTimeout(100);
+    await expect(page.locator('.loading-mask:visible')).toHaveCount(0);
 }
 
 export async function lokiSearch(page: Page, keyword: string): Promise<void> {

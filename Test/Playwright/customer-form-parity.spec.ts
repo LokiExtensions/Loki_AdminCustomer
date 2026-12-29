@@ -1,9 +1,8 @@
-import {expect, Page, test} from '@playwright/test';
-import {adminLogin, gotoMenuLink, sql} from './helpers/admin';
-import {createMarker, lokiGrid, lokiSearch, lokiUpdate, resetBookmarks, sqlRows, waitForLokiForm, waitForLokiGrid} from './helpers/grid';
-import {cleanupCustomers, getAddresses, getCustomers, seedAddress, seedCustomers} from './helpers/customer';
-
-test.describe.configure({mode: 'serial'});
+import {Page} from '@playwright/test';
+import {expect, test} from './helpers/fixtures';
+import {adminLogin, gotoMenuLink} from './helpers/admin';
+import {lokiGrid, lokiSearch, lokiUpdate, sqlRows, waitForLokiForm, waitForLokiGrid} from './helpers/grid';
+import {getAddresses, getCustomers, seedAddress, seedCustomers} from './helpers/customer';
 
 function form(page: Page) {
     return page.locator('.loki-form');
@@ -27,40 +26,32 @@ test.describe('Loki customer form has parity with the core customer_form', () =>
     let ids: string[] = [];
     let addressId = '';
 
-    test.beforeEach(async ({page}) => {
-        marker = createMarker();
-        resetBookmarks('customer_listing');
-        resetBookmarks('customer_address_listing');
-        ids = seedCustomers(marker, 1);
+    test.beforeEach(async ({page, fixture}) => {
+        marker = fixture.marker;
+        ids = seedCustomers(marker, 1, fixture.scope);
         addressId = seedAddress(ids[0], marker);
-        await adminLogin(page);
+        await adminLogin(page, fixture.admin);
     });
 
-    test.afterEach(() => {
-        cleanupCustomers(marker);
-        resetBookmarks('customer_listing');
-        resetBookmarks('customer_address_listing');
-    });
-
-    test('the form shows the customer data in the scope of the customer fieldset', async ({page}) => {
+    test('the form shows the customer data in the scope of the customer fieldset', async ({page, fixture}) => {
         await openCustomer(page, marker, ids[0]);
         await expect(form(page).locator('input[data-name="customer__firstname"]')).toHaveValue(`${marker}First1`);
         await expect(form(page).locator('input[data-name="customer__email"]')).toHaveValue(`${marker}1@example.com`);
-        await expect(form(page).locator('select[data-name="customer__group_id"]')).toHaveValue('1');
+        await expect(form(page).locator('select[data-name="customer__group_id"]')).toHaveValue(fixture.scope.groupId);
         await expect(form(page).getByRole('button', {name: 'Delete Customer'})).toBeVisible();
         await expect(addressGrid(page).locator(`tr[data-item-id="${addressId}"]`)).toContainText(`${marker}City`);
     });
 
-    test('"Save and Continue Edit" posts customer[...] to customer/index/save', async ({page}) => {
+    test('"Save and Continue Edit" posts customer[...] to customer/index/save', async ({page, fixture}) => {
         await openCustomer(page, marker, ids[0]);
         await form(page).locator('input[data-name="customer__firstname"]').fill(`${marker}Saved`);
-        await form(page).locator('select[data-name="customer__group_id"]').selectOption('2');
+        await form(page).locator('select[data-name="customer__group_id"]').selectOption(fixture.targetGroupId);
         await form(page).getByRole('button', {name: 'Save and Continue Edit'}).click();
 
         await expect(page.getByText('You saved the customer.')).toBeVisible();
         await expect(page).toHaveURL(new RegExp(`/loki_customer/index/form/id/${ids[0]}/`));
         expect(getCustomers(marker)[ids[0]].firstname).toBe(`${marker}Saved`);
-        expect(getCustomers(marker)[ids[0]].group).toBe('2');
+        expect(getCustomers(marker)[ids[0]].group).toBe(fixture.targetGroupId);
     });
 
     test('"Delete Customer" posts to customer/index/delete after confirmation', async ({page}) => {
