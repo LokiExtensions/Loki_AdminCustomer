@@ -44,5 +44,14 @@
 
 ## Test mapping
 
-Browser coverage: `Test/Playwright/customer-form-parity.spec.ts`.
-Exact scenario mappings and executed version results must be recorded before this story is marked complete.
+| Scenario | Tests |
+| --- | --- |
+| `when-creating-a-customer` | `customer-lifecycle-parity.spec.ts`: a customer is created with the chosen group |
+| `when-saving-an-existing-customer` | `customer-form-parity.spec.ts`: form data, "Save and Continue Edit"; `MultiWebsiteFormTest::testCustomAttributesAreRenderedInTheCustomerForm` |
+| `when-managing-addresses` | `customer-form-parity.spec.ts`: edit, add, delete, set as default billing |
+| `when-running-account-actions` | `customer-sections-parity.spec.ts`: Reset Password, Force Sign-In and Create Order; `customer-form-parity.spec.ts`: "Delete Customer" |
+| `when-a-save-fails` | `customer-lifecycle-parity.spec.ts`: a rejected save shows the error and keeps the entered values |
+
+Playwright specs are in `Test/Playwright/`, integration and unit tests in `Test/Integration/` and `Test/Unit/`.
+
+Not covered: a custom attribute value being saved, "Set as default shipping", and browser validation of each invalid field.

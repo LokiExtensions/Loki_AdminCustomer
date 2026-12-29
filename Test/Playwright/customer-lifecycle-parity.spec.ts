@@ -86,6 +86,48 @@ test.describe('Loki customer lifecycle and grid state', () => {
         await expect.poll(() => lokiRowIds(page)).toEqual([...ids].reverse());
     });
 
+    test('a column filter narrows the rows and paging walks through them', async ({page}) => {
+        await searchRows(page, marker, ids);
+        await lokiGrid(page).getByRole('button', {name: 'Filters'}).click();
+        const email = lokiGrid(page).locator('#gridfilters-email');
+        await email.fill(`${marker}2@`);
+        await email.blur();
+        await lokiGrid(page).locator('[data-action="grid-filter-apply"]').click();
+        await expect.poll(() => lokiRowIds(page)).toEqual([ids[1]]);
+
+        await lokiGrid(page).locator('[data-role="filter-list"] .action-remove').click();
+        await expect.poll(async () => (await lokiRowIds(page)).sort()).toEqual([...ids].sort());
+
+        await lokiSort(page, 'email', 'ASC');
+        const limit = lokiGrid(page).locator('input[aria-labelledby="per-page-text"]');
+        await limit.fill('2');
+        await limit.press('Tab');
+        await expect.poll(() => lokiRowIds(page)).toEqual(ids.slice(0, 2));
+        await lokiGrid(page).locator('.action-next').click();
+        await expect.poll(() => lokiRowIds(page)).toEqual(ids.slice(2));
+    });
+
+    test('the bookmark of one administrator does not change the grid of another', async ({page, browser, fixture}) => {
+        await searchRows(page, marker, ids);
+        await lokiSort(page, 'email', 'DESC');
+        await expect.poll(() => lokiRowIds(page)).toEqual([...ids].reverse());
+
+        const context = await browser.newContext({ignoreHTTPSErrors: true, baseURL: new URL(page.url()).origin});
+        try {
+            const otherPage = await context.newPage();
+            await adminLogin(otherPage, fixture.createAdmin());
+            await openGrid(otherPage);
+            await expect(lokiGrid(otherPage).locator('#grid-search')).toHaveValue('');
+            await searchRows(otherPage, marker, ids);
+            await expect.poll(() => lokiRowIds(otherPage)).toEqual(ids);
+        } finally {
+            await context.close();
+        }
+
+        await openGrid(page);
+        await expect.poll(() => lokiRowIds(page)).toEqual([...ids].reverse());
+    });
+
     test('subscribe and unsubscribe mass actions change only the selection', async ({page}) => {
         const subscribed = () => sqlRows(`SELECT customer_id, subscriber_status FROM newsletter_subscriber
             WHERE customer_id IN (${ids.join(',')}) ORDER BY customer_id`);

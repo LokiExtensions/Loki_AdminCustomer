@@ -40,14 +40,14 @@
 
 ## Test mapping
 
-The following references are intended coverage, not execution evidence:
-
-| Scenario | Integration test |
+| Scenario | Tests |
 | --- | --- |
-| `when-a-restricted-role-opens-the-page` | `Controller/Adminhtml/Index/FormTest.php::testAclNoAccess` (inherited) |
-| `when-an-action-is-not-authorized` | `Controller/Adminhtml/Panel/LoadTest.php::testSectionPermissionIsEnforcedOnDirectRequests` |
-| `when-an-ajax-request-is-not-authorized` | `Controller/Adminhtml/Newsletter/SaveTest.php::testInvalidFormKeyDoesNotSubscribe` |
-| `when-a-record-is-missing` | `Controller/Adminhtml/Address/FormTest.php::testMissingAddressRedirectsWithoutRenderingForm` |
-| `when-an-address-belongs-to-another-customer` | `Controller/Adminhtml/Address/FormTest.php::testAddressMustBelongToTheRequestedParent`; `Model/AddressFormContextTest.php::testDirectMetadataLoadingRejectsAnAddressFromAnotherCustomer` |
+| `when-a-restricted-role-opens-the-page` | `Controller/Adminhtml/Index/FormTest::testAclNoAccess` (inherited) |
+| `when-an-action-is-not-authorized` | `customer-sections-parity.spec.ts`: restricted administrator; `Controller/Adminhtml/Panel/LoadTest::testSectionPermissionIsEnforcedOnDirectRequests` |
+| `when-an-ajax-request-is-not-authorized` | `Controller/Adminhtml/Component/AjaxTest`; `Controller/Adminhtml/Newsletter/SaveTest::testInvalidFormKeyDoesNotSubscribe` |
+| `when-a-record-is-missing` | `Controller/Adminhtml/Address/FormTest::testMissingAddressRedirectsWithoutRenderingForm` |
+| `when-an-address-belongs-to-another-customer` | `Controller/Adminhtml/Address/FormTest::testAddressMustBelongToTheRequestedParent`; `Model/AddressFormContextTest` |
 
-Paths are relative to `Test/Integration/`. These mappings do not by themselves establish complete scenario coverage. Direct shared-component AJAX authorization, persisted-state assertions, address-page ACL and browser role coverage remain verification requirements.
+Playwright specs are in `Test/Playwright/`, integration and unit tests in `Test/Integration/` and `Test/Unit/`.
+
+Website restrictions of Adobe Commerce admin roles are not enforced (see the README).

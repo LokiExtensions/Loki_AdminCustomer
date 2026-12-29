@@ -42,5 +42,14 @@
 
 ## Test mapping
 
-Browser coverage: `Test/Playwright/customer-grid-parity.spec.ts`.
-Exact scenario mappings and executed version results must be recorded before this story is marked complete.
+| Scenario | Tests |
+| --- | --- |
+| `when-filtering-sorting-and-paging` | `customer-grid-parity.spec.ts`: search compared with the core grid; `customer-lifecycle-parity.spec.ts`: column filter and paging, sorting |
+| `when-saving-a-bookmark` | `customer-lifecycle-parity.spec.ts`: remembered sorting, bookmark of one administrator does not change the grid of another |
+| `when-running-mass-actions` | `customer-grid-parity.spec.ts`: Assign a Customer Group; `customer-lifecycle-parity.spec.ts`: Subscribe, Unsubscribe, Delete |
+| `when-editing-inline` | `customer-grid-parity.spec.ts`: inline editing a tax/VAT number |
+| `when-exporting-customers` | `customer-grid-parity.spec.ts`: export of a search (CSV); `customer-lifecycle-parity.spec.ts`: export with a deselected customer (CSV) |
+
+Playwright specs are in `Test/Playwright/`, integration and unit tests in `Test/Integration/` and `Test/Unit/`.
+
+Not covered: deleting a bookmark view, a mass action on an all-pages selection, a failing inline edit and XML export.

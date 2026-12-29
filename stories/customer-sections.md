@@ -47,15 +47,15 @@
 
 ## Test mapping
 
-The following references are intended coverage, not execution evidence:
-
-| Scenario | Test |
+| Scenario | Tests |
 | --- | --- |
-| `when-viewing-customer-information` | `Test/Integration/Controller/Adminhtml/Panel/LoadTest.php::testDirectPanelRequestInitializesItsOwnCustomerContext` (`view`) |
-| `when-viewing-orders-and-cart` | The same method (`orders`, `cart`); `Test/Integration/Model/PanelItemOwnershipTest.php::testCartItemIsRestrictedToItsCustomer` |
-| `when-managing-newsletter-subscriptions` | `Test/Integration/Controller/Adminhtml/Newsletter/SaveTest.php::testAclHasAccess`; `testUnsubscribeUsesTheCustomerWebsite`; `testInvalidStoreDoesNotSubscribe` |
-| `when-viewing-wishlist-and-reviews` | Panel context method above (`wishlist`, `reviews`); `Test/Integration/Model/PanelItemOwnershipTest.php::testWishlistItemIsRestrictedToItsCustomer` |
-| `when-logging-in-as-customer` | `Test/Unit/Model/TabPolicyTest.php::testLoginRequiresItsOwnPermission` |
-| `when-an-optional-module-is-unavailable` | `Test/Unit/Model/TabPolicyTest.php::testDisabledModulesRemoveTheirTabs`; `testLoginIsUnavailableWhenOptionalModulesAreDisabled` |
+| `when-viewing-customer-information` | `customer-sections-parity.spec.ts`: every section shows the data of the customer |
+| `when-viewing-orders-and-cart` | The same test; a shopping cart item is removed; `Model/PanelItemOwnershipTest::testCartItemIsRestrictedToItsCustomer` |
+| `when-managing-newsletter-subscriptions` | `customer-sections-parity.spec.ts`: subscription is saved and removed; `MultiWebsiteFormTest::testNewsletterSubscriptionIsSavedForTheWebsiteOfTheCustomer`; `Controller/Adminhtml/Newsletter/SaveTest` |
+| `when-viewing-wishlist-and-reviews` | `customer-sections-parity.spec.ts`: every section, wish list item removal, filtering the reviews grid |
+| `when-logging-in-as-customer` | `customer-sections-parity.spec.ts`: Login as Customer; `Test/Unit/Model/TabPolicyTest::testLoginRequiresItsOwnPermission` |
+| `when-an-optional-module-is-unavailable` | `Test/Unit/Model/TabPolicyTest::testDisabledModulesRemoveTheirTabs`; `testLoginIsUnavailableWhenOptionalModulesAreDisabled` |
 
-Panel smoke tests and mocked policies do not prove full workflows. Populated-grid actions, login execution, multiwebsite newsletter behavior and actual optional-module runtime configurations still require verification. Source presence alone is not passing evidence.
+Playwright specs are in `Test/Playwright/`, integration and unit tests in `Test/Integration/` and `Test/Unit/`.
+
+Not covered: a running installation with the optional modules disabled.
