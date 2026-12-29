@@ -41,6 +41,9 @@ export const test = base.extend<{fixture: CustomerFixture}>({
                 const id = sqlRows(`SELECT user_id FROM admin_user WHERE username = ${sqlValue(username)}`)[0][0];
                 const admin = {id, username, password, roleId: ''};
                 admins.push(admin);
+                if (resources.includes('Magento_Backend::all')) {
+                    return admin;
+                }
                 sql(`INSERT INTO authorization_role (parent_id, tree_level, sort_order, role_type, user_id, user_type, role_name)
                     VALUES (0, 1, 0, 'G', 0, '2', ${sqlValue(username)})`);
                 admin.roleId = sqlRows(`SELECT role_id FROM authorization_role WHERE role_type = 'G' AND role_name = ${sqlValue(username)}`)[0][0];
@@ -49,6 +52,7 @@ export const test = base.extend<{fixture: CustomerFixture}>({
                     sql(`INSERT INTO authorization_rule (role_id, resource_id, privileges, permission)
                         VALUES (${entityId(admin.roleId)}, ${sqlValue(resource)}, '', 'allow')`);
                 }
+                magento('bin/magento', 'cache:clean', 'config');
                 return admin;
             };
             const admin = createAdmin();
