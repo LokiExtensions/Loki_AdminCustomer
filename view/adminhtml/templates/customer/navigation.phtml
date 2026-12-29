@@ -1,0 +1,31 @@
+<?php declare(strict_types=1);
+
+use Loki\AdminCustomer\Block\CustomerPage;
+use Magento\Framework\Escaper;
+
+/** @var CustomerPage $block */
+/** @var Escaper $escaper */
+?>
+<nav aria-label="<?= $escaper->escapeHtmlAttr(__('Customer sections')) ?>" class="customer-sections">
+    <ul class="admin__page-nav-items">
+        <?php foreach ($block->getTabs() as $code => $label): ?>
+            <li class="admin__page-nav-item<?= $block->getSelectedTab() === $code ? ' _active' : '' ?>">
+                <a class="admin__page-nav-link" data-customer-tab="<?= $escaper->escapeHtmlAttr($code) ?>"
+                   href="<?= $escaper->escapeUrl($block->getTabUrl($code)) ?>"
+                   <?php if ($block->getSelectedTab() === $code): ?>aria-current="page"<?php endif; ?>>
+                    <?= $escaper->escapeHtml($label) ?>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</nav>
+<?php if ($block->canLogin()): ?>
+    <button type="button" class="action-default" data-customer-action="login"
+            data-mage-init='{"Loki_AdminCustomer/js/login":{}}'
+            data-login-url="<?= $escaper->escapeUrl($block->getUrl(
+                'loginascustomer/login/login',
+                ['customer_id' => $block->getCustomerId()]
+            )) ?>">
+        <?= $escaper->escapeHtml(__('Login as Customer')) ?>
+    </button>
+<?php endif; ?>

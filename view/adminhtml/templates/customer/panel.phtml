@@ -1,0 +1,15 @@
+<?php declare(strict_types=1);
+
+use Loki\AdminCustomer\Block\CustomerPage;
+use Magento\Framework\Escaper;
+
+/** @var CustomerPage $block */
+/** @var Escaper $escaper */
+?>
+<?php if (!in_array($block->getSelectedTab(), ['account', 'addresses'], true)): ?>
+    <section data-customer-panel="<?= $escaper->escapeHtmlAttr($block->getSelectedTab()) ?>"
+             aria-label="<?= $escaper->escapeHtmlAttr(__($block->getTabs()[$block->getSelectedTab()] ?? '')) ?>">
+        <h2><?= $escaper->escapeHtml(__($block->getTabs()[$block->getSelectedTab()] ?? '')) ?></h2>
+        <?= $block->getPanelHtml() ?>
+    </section>
+<?php endif; ?>

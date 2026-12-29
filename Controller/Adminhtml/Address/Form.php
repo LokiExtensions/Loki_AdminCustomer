@@ -5,6 +5,7 @@ namespace Loki\AdminCustomer\Controller\Adminhtml\Address;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Customer\Api\CustomerRepositoryInterface;
+use Loki\AdminCustomer\Model\AddressOwnership;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -17,6 +18,7 @@ class Form extends Action implements HttpGetActionInterface
     public function __construct(
         Context $context,
         private readonly CustomerRepositoryInterface $customerRepository,
+        private readonly AddressOwnership $addressOwnership,
     ) {
         parent::__construct($context);
     }
@@ -25,8 +27,12 @@ class Form extends Action implements HttpGetActionInterface
     {
         try {
             $customer = $this->customerRepository->getById((int)$this->getRequest()->getParam('parent_id'));
+            $this->addressOwnership->validate(
+                (int)$customer->getId(),
+                (int)$this->getRequest()->getParam('entity_id')
+            );
         } catch (NoSuchEntityException) {
-            $this->messageManager->addErrorMessage(__('There is no customer with such id.'));
+            $this->messageManager->addErrorMessage(__('The customer or address no longer exists.'));
             return $this->resultRedirectFactory->create()->setPath('loki_customer/index/index');
         }
 

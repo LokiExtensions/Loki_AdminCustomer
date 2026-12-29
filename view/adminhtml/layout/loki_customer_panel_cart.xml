@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <container name="root" output="1">
+        <block class="Magento\Customer\Block\Adminhtml\Edit\Tab\Carts" name="loki_customer.carts"/>
+        <block class="Magento\Catalog\Block\Adminhtml\Product\Composite\Configure" name="loki_customer.cart.configure" template="Magento_Catalog::catalog/product/composite/configure.phtml"/>
+    </container>
+</layout>

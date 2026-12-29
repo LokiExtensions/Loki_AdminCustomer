@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Backend\Block\Widget\Grid">
+        <plugin name="loki_customer_panel_grid_url" type="Loki\AdminCustomer\Plugin\PanelGridUrl"/>
+    </type>
+    <type name="Loki\AdminComponents\UiComponent\FormDefinitionProvider">
+        <plugin name="loki_customer_address_context" type="Loki\AdminCustomer\Plugin\AddressFormContext"/>
+    </type>
     <type name="Loki\AdminComponents\UiComponent\UiUrlRewriter">
         <arguments>
             <argument name="rewrites" xsi:type="array">

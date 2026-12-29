@@ -8,6 +8,8 @@
                     <argument name="ui_component" xsi:type="string">customer_address_form</argument>
                     <argument name="ui_component_route" xsi:type="string">customer/address</argument>
                     <argument name="acl_resource" xsi:type="string">Magento_Customer::manage</argument>
+                    <argument name="save_acl_resource" xsi:type="string">Magento_Customer::manage</argument>
+                    <argument name="delete_acl_resource" xsi:type="string">Magento_Customer::manage</argument>
                     <argument name="index_url" xsi:type="string">loki_customer/index/form</argument>
                     <argument name="ui_post_params" xsi:type="array">
                         <item name="parent_id" xsi:type="string">request:parent_id</item>

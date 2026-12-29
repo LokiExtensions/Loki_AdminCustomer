@@ -1,0 +1,15 @@
+<?php declare(strict_types=1);
+
+use Magento\Backend\Block\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('loki_customer/newsletter/save')) ?>"
+      data-mage-init='{"Loki_AdminCustomer/js/newsletter":{}}' data-customer-newsletter-form>
+    <?= $block->getChildHtml('form_key') ?>
+    <input type="hidden" name="id" value="<?= (int)$block->getRequest()->getParam('id') ?>">
+    <?= $block->getChildHtml('newsletter') ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save Subscription')) ?></button>
+</form>

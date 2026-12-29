@@ -4,11 +4,14 @@
     <update handle="loki_admin_components_grid"/>
     <body>
         <referenceContainer name="content">
+            <block class="Loki\AdminCustomer\Block\CustomerPage" name="loki_customer.navigation"
+                   template="Loki_AdminCustomer::customer/navigation.phtml" before="-"/>
             <block name="loki_customer.form" template="Loki_AdminComponents::form.phtml">
                 <arguments>
                     <argument name="ui_component" xsi:type="string">customer_form</argument>
                     <argument name="ui_component_route" xsi:type="string">customer/index</argument>
                     <argument name="acl_resource" xsi:type="string">Magento_Customer::manage</argument>
+                    <argument name="save_acl_resource" xsi:type="string">Magento_Customer::manage</argument>
                     <argument name="delete_acl_resource" xsi:type="string">Magento_Customer::delete</argument>
                     <argument name="index_url" xsi:type="string">loki_customer/index/index</argument>
                 </arguments>
@@ -18,6 +21,8 @@
                     <argument name="ui_component" xsi:type="string">customer_address_listing</argument>
                     <argument name="ui_component_route" xsi:type="string">customer/address</argument>
                     <argument name="acl_resource" xsi:type="string">Magento_Customer::manage</argument>
+                    <argument name="save_acl_resource" xsi:type="string">Magento_Customer::manage</argument>
+                    <argument name="delete_acl_resource" xsi:type="string">Magento_Customer::manage</argument>
                     <argument name="ui_component_params" xsi:type="array">
                         <item name="parent_id" xsi:type="string">request:id</item>
                     </argument>
@@ -42,6 +47,8 @@
                     </argument>
                 </arguments>
             </block>
+            <block class="Loki\AdminCustomer\Block\CustomerPage" name="loki_customer.panel"
+                   template="Loki_AdminCustomer::customer/panel.phtml" after="-"/>
         </referenceContainer>
     </body>
 </page>

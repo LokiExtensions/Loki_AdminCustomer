@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <container name="root">
+        <block class="Magento\Backend\Block\Template" name="loki_customer.newsletter.form" template="Loki_AdminCustomer::customer/newsletter.phtml">
+            <block class="Magento\Framework\View\Element\FormKey" name="loki_customer.newsletter.form_key" as="form_key"/>
+            <block class="Magento\Customer\Block\Adminhtml\Edit\Tab\Newsletter" name="loki_customer.newsletter" as="newsletter" template="Magento_Customer::tab/newsletter.phtml">
+                <block class="Magento\Customer\Block\Adminhtml\Edit\Tab\Newsletter\Grid" name="loki_customer.newsletter.grid" as="grid"/>
+            </block>
+        </block>
+    </container>
+</layout>

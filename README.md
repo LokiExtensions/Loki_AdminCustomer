@@ -6,7 +6,9 @@ The grid is driven by the core UI component `customer_listing`: columns, filters
 
 Editing a customer opens a Loki form driven by the core UI component `customer_form`: the account information fieldset, its buttons (Back, Delete Customer, Reset, Create Order, Reset Password, Force Sign-In, Save and Continue Edit, Save Customer) and the addresses of the customer. The addresses are shown in a Loki grid driven by `customer_address_listing` (with the AJAX row actions Set as default billing, Set as default shipping and Delete). Editing or adding an address opens a Loki form driven by `customer_address_form`, which saves via AJAX like the core modal does.
 
-Not (yet) available compared to the core page: the tabs of other modules (Customer View, Orders, Shopping cart, Newsletter, Wishlist, Product Reviews) and the "Login as Customer" button, because these are not part of the account information form.
+Customer View, Orders, Shopping Cart, Newsletter, Wishlist and Product Reviews use native Magento blocks within the Loki customer page. These sections retain their native widgets and workflows rather than redirecting to the core customer editor. Login as Customer uses the native login workflow. Optional sections and actions depend on installed/enabled modules, configuration and administrator permissions.
+
+Account and address fields remain driven by core UI metadata, including contributed customer attributes. Third-party HTML sections added to the core customer form are not automatically imported; they may need explicit layout integration.
 
 ## Installation
 ```bash
@@ -16,3 +18,14 @@ bin/magento module:enable Loki_AdminCustomer
 
 ## Permissions
 The grid and forms require the ACL resource `Magento_Customer::manage`, like the core pages. Buttons follow their own ACL resources (like `Magento_Customer::delete`).
+
+Section permissions are checked again on direct panel requests. Address forms require the requested address to belong to the requested customer; missing or inconsistent records are rejected.
+
+## Limitations
+
+- The PayPal Billing Agreements section and third-party sections of the core customer page are not carried over.
+- On Adobe Commerce, website restrictions of admin roles are not enforced on the pages of this module. Do not rely on them there.
+
+## Acceptance coverage
+
+The `stories/` directory documents account, grid, section and authorization requirements with test mappings. A pending story indicates that its full acceptance coverage has not yet been verified. Tests live under `Test/Unit`, `Test/Eris`, `Test/Integration` and `Test/Playwright`; test source alone is not evidence of compatibility with a Magento version.
