@@ -30,6 +30,9 @@ class FormTest extends AbstractBackendController
         $this->assertSame(200, $this->getResponse()->getHttpResponseCode());
         $body = (string)$this->getResponse()->getBody();
         $this->assertStringContainsString('LokiAdminUiFormComponent', $body);
+        foreach (['view', 'account', 'addresses', 'orders', 'cart', 'newsletter', 'wishlist', 'reviews'] as $tab) {
+            $this->assertStringContainsString('data-customer-tab="'.$tab.'"', $body);
+        }
         $this->assertStringContainsString('data-name="customer__firstname"', $body);
         $this->assertStringContainsString('customer[firstname]', html_entity_decode($body));
         $this->assertStringContainsString('Lokiform', $body);
@@ -48,5 +51,13 @@ class FormTest extends AbstractBackendController
         $this->assertStringContainsString('data-name="customer__email"', $body);
         $this->assertStringNotContainsString('customer_address_listing', $body);
         $this->assertStringNotContainsString('Delete Customer', $body);
+        $this->assertStringNotContainsString('data-customer-tab="orders"', $body);
+    }
+
+    public function testMissingCustomerRedirectsWithoutRenderingPanels(): void
+    {
+        $this->dispatch($this->uri.'/id/999999999');
+        $this->assertRedirect($this->stringContains('loki_customer/index/index'));
+        $this->assertStringNotContainsString('data-customer-panel', (string)$this->getResponse()->getBody());
     }
 }

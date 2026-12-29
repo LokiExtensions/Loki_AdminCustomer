@@ -13,6 +13,13 @@ use Magento\TestFramework\TestCase\AbstractBackendController;
  */
 class FormTest extends AbstractBackendController
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->resource = 'Magento_Customer::manage';
+        $this->uri = 'backend/loki_customer/address/form';
+    }
+
     #[DbIsolation(true)]
     #[DataFixture(CustomerFixture::class, ['addresses' => [['city' => 'Lokicity']]], 'customer')]
     public function testAddressFormRendersTheCoreAddressForm(): void
@@ -37,5 +44,29 @@ class FormTest extends AbstractBackendController
         $this->dispatch('backend/loki_customer/address/form/parent_id/999999');
 
         $this->assertRedirect($this->stringContains('loki_customer/index/index'));
+    }
+
+    #[DbIsolation(true)]
+    #[DataFixture(CustomerFixture::class, ['addresses' => [['city' => 'Privatecity']]], 'owner')]
+    #[DataFixture(CustomerFixture::class, [], 'other')]
+    public function testAddressMustBelongToTheRequestedParent(): void
+    {
+        $owner = DataFixtureStorageManager::getStorage()->get('owner');
+        $other = DataFixtureStorageManager::getStorage()->get('other');
+        $addressId = (int)current($owner->getAddresses())->getId();
+        $this->dispatch('backend/loki_customer/address/form/parent_id/'.$other->getId().'/entity_id/'.$addressId);
+
+        $this->assertRedirect($this->stringContains('loki_customer/index/index'));
+        $this->assertStringNotContainsString('Privatecity', (string)$this->getResponse()->getBody());
+    }
+
+    #[DbIsolation(true)]
+    #[DataFixture(CustomerFixture::class, [], 'customer')]
+    public function testMissingAddressRedirectsWithoutRenderingForm(): void
+    {
+        $customer = DataFixtureStorageManager::getStorage()->get('customer');
+        $this->dispatch('backend/loki_customer/address/form/parent_id/'.$customer->getId().'/entity_id/999999999');
+        $this->assertRedirect($this->stringContains('loki_customer/index/index'));
+        $this->assertStringNotContainsString('LokiAdminUiFormComponent', (string)$this->getResponse()->getBody());
     }
 }
