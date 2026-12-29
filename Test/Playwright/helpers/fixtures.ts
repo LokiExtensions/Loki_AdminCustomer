@@ -32,6 +32,7 @@ export const test = base.extend<{fixture: CustomerFixture}>({
                 sql(`INSERT INTO customer_group (customer_group_code, tax_class_id) VALUES (${sqlValue(name)}, ${entityId(taxClass[0])})`);
                 groupIds.push(sqlRows(`SELECT customer_group_id FROM customer_group WHERE customer_group_code = ${sqlValue(name)}`)[0][0]);
             }
+            magento('bin/magento', 'cache:flush');
             const createAdmin = (resources = ['Magento_Backend::all']): IsolatedAdmin => {
                 const username = `${marker}${String.fromCharCode(97 + admins.length)}`;
                 const password = `Qa!${randomBytes(18).toString('hex')}7`;

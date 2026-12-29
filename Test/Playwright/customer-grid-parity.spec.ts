@@ -29,8 +29,8 @@ test.describe('Loki customers grid has parity with the core customer_listing', (
 
     test('a search shows the same rows and cells as the core grid', async ({page}) => {
         await lokiSearch(page, marker);
+        await expect.poll(async () => (await lokiRowIds(page)).sort()).toEqual([...ids].sort());
         const lokiIds = await lokiRowIds(page);
-        expect([...lokiIds].sort()).toEqual([...ids].sort());
         const lokiTexts = await lokiRowTexts(page, lokiIds[0]);
 
         await gotoMenuLink(page, 'customer/index/');
