@@ -11,7 +11,7 @@ export type CustomerFixture = {
     scope: CustomerScope;
     targetGroupId: string;
     targetGroupName: string;
-    createAdmin: (resources?: string[]) => IsolatedAdmin;
+    createAdmin: (resources?: string[], denied?: string[]) => IsolatedAdmin;
 };
 
 export const test = base.extend<{fixture: CustomerFixture}>({
@@ -33,7 +33,7 @@ export const test = base.extend<{fixture: CustomerFixture}>({
                 groupIds.push(sqlRows(`SELECT customer_group_id FROM customer_group WHERE customer_group_code = ${sqlValue(name)}`)[0][0]);
             }
             magento('bin/magento', 'cache:flush');
-            const createAdmin = (resources = ['Magento_Backend::all']): IsolatedAdmin => {
+            const createAdmin = (resources = ['Magento_Backend::all'], denied: string[] = []): IsolatedAdmin => {
                 const username = `${marker}${String.fromCharCode(97 + admins.length)}`;
                 const password = `Qa!${randomBytes(18).toString('hex')}7`;
                 magento('bin/magento', 'admin:user:create', `--admin-user=${username}`,
@@ -52,6 +52,10 @@ export const test = base.extend<{fixture: CustomerFixture}>({
                 for (const resource of resources) {
                     sql(`INSERT INTO authorization_rule (role_id, resource_id, privileges, permission)
                         VALUES (${entityId(admin.roleId)}, ${sqlValue(resource)}, '', 'allow')`);
+                }
+                for (const resource of denied) {
+                    sql(`INSERT INTO authorization_rule (role_id, resource_id, privileges, permission)
+                        VALUES (${entityId(admin.roleId)}, ${sqlValue(resource)}, '', 'deny')`);
                 }
                 magento('bin/magento', 'cache:clean', 'config');
                 return admin;

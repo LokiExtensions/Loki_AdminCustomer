@@ -43,6 +43,18 @@ class FormTest extends AbstractBackendController
         $this->assertStringContainsString('loki_customer/address/form/parent_id/'.$customer->getId().'/', $body);
     }
 
+    #[DbIsolation(true)]
+    #[DataFixture(CustomerFixture::class, [], 'customer')]
+    public function testSectionFormsKeepTheSessionFormKey(): void
+    {
+        $customer = DataFixtureStorageManager::getStorage()->get('customer');
+        $this->dispatch($this->uri.'/id/'.$customer->getId().'/tab/newsletter');
+
+        $body = (string)$this->getResponse()->getBody();
+        $this->assertStringContainsString('data-customer-newsletter-form', $body);
+        $this->assertStringNotContainsString('input.value = formKey', $body);
+    }
+
     public function testNewCustomerFormHasNoAddresses(): void
     {
         $this->dispatch($this->uri);

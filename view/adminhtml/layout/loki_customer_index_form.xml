@@ -5,7 +5,7 @@
     <body>
         <referenceContainer name="content">
             <block class="Loki\AdminCustomer\Block\CustomerPage" name="loki_customer.navigation"
-                   template="Loki_AdminCustomer::customer/navigation.phtml" before="-"/>
+                   template="Loki_AdminCustomer::customer/navigation.phtml" before="-" cacheable="false"/>
             <block name="loki_customer.form" template="Loki_AdminComponents::form.phtml">
                 <arguments>
                     <argument name="ui_component" xsi:type="string">customer_form</argument>

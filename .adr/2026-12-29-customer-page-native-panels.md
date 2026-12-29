@@ -38,3 +38,5 @@ Login uses the native `loginascustomer_confirmation_popup` handle and `loginascu
 Update controller subclasses and direct constructor calls for the dependency changes, and regenerate compiled DI when applicable. Review admin layout/template overrides for the new navigation and conditional account/address blocks.
 
 Integrators adding customer HTML-content sections must extend the module-owned panel layouts or provide an explicit adapter; this change is not a general HTML-content renderer. Test native grid filtering and pagination, cart/wishlist mutation and product-configuration dialogs, multiwebsite newsletter subscriptions and Login as Customer after Magento or extension upgrades. Constructor compatibility and third-party layout contributions require review even though the original customer route names remain unchanged.
+
+The customer page is not cacheable. Otherwise the shared scripts replace the form keys rendered into the section forms, and saving fails.

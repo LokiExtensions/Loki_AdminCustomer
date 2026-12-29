@@ -14,6 +14,7 @@ define([], function () {
                 });
             });
         });
+        form.querySelector('[data-customer-newsletter-save]').disabled = false;
         form.addEventListener('keypress', function (event) {
             if (event.key === 'Enter' && event.target.matches('#queueGrid input')) {
                 event.preventDefault();

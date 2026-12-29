@@ -11,5 +11,5 @@ use Magento\Framework\Escaper;
     <?= $block->getChildHtml('form_key') ?>
     <input type="hidden" name="id" value="<?= (int)$block->getRequest()->getParam('id') ?>">
     <?= $block->getChildHtml('newsletter') ?>
-    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save Subscription')) ?></button>
+    <button type="submit" class="action-primary" disabled data-customer-newsletter-save><?= $escaper->escapeHtml(__('Save Subscription')) ?></button>
 </form>
