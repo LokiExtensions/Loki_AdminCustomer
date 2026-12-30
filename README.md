@@ -1,5 +1,17 @@
 # Loki_AdminCustomer
 
+<!-- badges.specs.start -->
+<div class="github-specs-badges">
+
+![Magento version](https://img.shields.io/badge/Magento-2.4.6%20%7C%202.4.9-orange)
+![PHP version](https://img.shields.io/badge/PHP-8.2%E2%80%938.5-777BB4)
+![License](https://img.shields.io/badge/License-OSL--3.0-blue)
+![Latest Version](https://img.shields.io/packagist/v/loki/magento2-admin-customer)
+
+</div>
+<!-- badges.specs.end -->
+
+
 **A drop-in alternative for the customers grid and customer edit page in the Magento 2 Admin Panel (**Customers > All Customers (Loki)**), built with [Loki Admin Components](https://github.com/LokiExtensions/Loki_AdminComponents) instead of the KnockoutJS-based UI components.**
 
 The grid is driven by the core UI component `customer_listing`: columns, filters, keyword search, sorting, paging, mass actions (Delete, Subscribe, Unsubscribe, Assign a Customer Group), inline editing, CSV/XML export and row actions come from that listing. The Loki grid shares its bookmarks with the core grid, and posts its mass actions, inline edits and exports to the original core controllers.
@@ -32,3 +44,17 @@ Section permissions are checked again on direct panel requests. Address forms re
 ## Acceptance coverage
 
 The `stories/` directory documents account, grid, section and authorization requirements with test mappings. A pending story indicates that its full acceptance coverage has not yet been verified. Tests live under `Test/Unit`, `Test/Eris`, `Test/Integration` and `Test/Playwright`; test source alone is not evidence of compatibility with a Magento version.
+
+## Current status
+
+<!-- badges.test.start -->
+<div class="github-pipeline-badges">
+
+![Static Tests](https://img.shields.io/github/actions/workflow/status/LokiExtensions/Loki_AdminCustomer/static-tests.yml?label=static-tests)
+![Unit Tests](https://img.shields.io/github/actions/workflow/status/LokiExtensions/Loki_AdminCustomer/unit-tests.yml?label=unit-tests)
+![Integration Tests](https://img.shields.io/github/actions/workflow/status/LokiExtensions/Loki_AdminCustomer/integration-tests.yml?label=integration-tests)
+![Playwright](https://img.shields.io/github/actions/workflow/status/LokiExtensions/Loki_AdminCustomer/playwright.yml?label=playwright)
+![DI Compilation](https://img.shields.io/github/actions/workflow/status/LokiExtensions/Loki_AdminCustomer/compile.yml?label=compile)
+
+</div>
+<!-- badges.test.end -->
