@@ -7,6 +7,7 @@ export type AdminCredentials = {username: string, password: string};
 
 export async function adminLogin(page: Page, credentials: AdminCredentials): Promise<void> {
     const {username, password} = credentials;
+    await page.context().route(/\/\/(assets\.adobedtm\.com|[\w.-]+\.aptrinsic\.com)\//, route => route.abort());
     await page.goto(`/${adminPath}/`);
     await page.locator('input[name="login[username]"]').fill(username);
     await page.locator('input[name="login[password]"]').fill(password);
