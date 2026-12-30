@@ -24,6 +24,9 @@ Section permissions are checked again on direct panel requests. Address forms re
 ## Limitations
 
 - The PayPal Billing Agreements section and third-party sections of the core customer page are not carried over.
+- The customer page opens on Account Information, while the core page opens on Customer View.
+- The page buttons (like Delete Customer and Reset Password) are only shown on Account Information.
+- With Login as Customer Assistance and no consent of the customer, Login as Customer only reports this after the confirmation.
 - On Adobe Commerce, website restrictions of admin roles are not enforced on the pages of this module. Do not rely on them there.
 
 ## Acceptance coverage

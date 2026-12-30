@@ -188,6 +188,7 @@ test.describe('Loki customer page sections', () => {
 
         await form.getByRole('button', {name: 'Reset Password'}).click();
         await expect(page.getByText('The customer will receive an email with a link to reset password.')).toBeVisible();
+        await expect(page).toHaveURL(new RegExp(`/loki_customer/index/form/id/${ids[0]}/`));
 
         await openCustomer(page, marker, ids[0]);
         let confirmMessage = '';
@@ -197,6 +198,7 @@ test.describe('Loki customer page sections', () => {
         });
         await form.getByRole('button', {name: 'Force Sign-In'}).click();
         await expect(page.getByText(/revoked the customer's tokens/)).toBeVisible();
+        await expect(page).toHaveURL(new RegExp(`/loki_customer/index/form/id/${ids[0]}/`));
         expect(confirmMessage).toBe("Are you sure you want to revoke the customer's tokens?");
 
         await openCustomer(page, marker, ids[0]);

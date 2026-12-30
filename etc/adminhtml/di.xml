@@ -15,4 +15,13 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Customer\Controller\Adminhtml\Index\ResetPassword">
+        <plugin name="loki_customer_return_to_page" type="Loki\AdminCustomer\Plugin\ReturnToCustomerPage"/>
+    </type>
+    <type name="Magento\Customer\Controller\Adminhtml\Customer\InvalidateToken">
+        <plugin name="loki_customer_return_to_page" type="Loki\AdminCustomer\Plugin\ReturnToCustomerPage"/>
+    </type>
+    <type name="Magento\Customer\Controller\Adminhtml\Locks\Unlock">
+        <plugin name="loki_customer_return_to_page" type="Loki\AdminCustomer\Plugin\ReturnToCustomerPage"/>
+    </type>
 </config>
