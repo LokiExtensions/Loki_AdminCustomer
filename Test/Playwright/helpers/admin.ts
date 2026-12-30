@@ -7,6 +7,7 @@ export type AdminCredentials = {username: string, password: string};
 
 export async function adminLogin(page: Page, credentials: AdminCredentials): Promise<void> {
     const {username, password} = credentials;
+    await page.context().route(/\/\/(assets\.adobedtm\.com|[\w.-]+\.aptrinsic\.com)\//, route => route.abort());
     await page.goto(`/${adminPath}/`);
     await page.locator('input[name="login[username]"]').fill(username);
     await page.locator('input[name="login[password]"]').fill(password);
@@ -19,7 +20,7 @@ export function magento(...args: string[]): string {
     const root = process.env.MAGENTO_ROOT || '/tmp/magento';
     const phpContainer = process.env.PHP_CONTAINER;
     return (phpContainer
-        ? execFileSync('docker', ['exec', '-w', root, phpContainer, ...args], {encoding: 'utf8'})
+        ? execFileSync('docker', ['exec', '-u', 'root', '-w', root, phpContainer, ...args], {encoding: 'utf8'})
         : execFileSync(args[0], args.slice(1), {cwd: root, encoding: 'utf8'})
     ).trimEnd();
 }

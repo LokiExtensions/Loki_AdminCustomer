@@ -44,9 +44,19 @@ function panel(page: Page, tab: string) {
     return page.locator(`[data-customer-panel="${tab}"]`);
 }
 
+// Magento's js/theme can run before the Bootstrap collapse plugin is registered, depending on script load order.
+function isCoreThemeRace(error: Error): boolean {
+    return error.message === '$(...).filter(...).collapse is not a function'
+        && /\/js\/theme(\.min)?\.js/.test(error.stack ?? '');
+}
+
 function collectPageErrors(page: Page): string[] {
     const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => {
+        if (!isCoreThemeRace(error)) {
+            errors.push(error.message);
+        }
+    });
     return errors;
 }
 

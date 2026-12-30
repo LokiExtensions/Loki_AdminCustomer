@@ -17,7 +17,7 @@ export type CustomerFixture = {
 export const test = base.extend<{fixture: CustomerFixture}>({
     fixture: async ({}, use) => {
         const disposableRoot = (process.env.MAGENTO_ROOT || '/tmp/magento') === '/tmp/magento';
-        if (!disposableRoot && process.env.LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES !== '1') {
+        if (!disposableRoot && process.env.LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES !== '1' && process.env.GITHUB_ACTIONS !== 'true') {
             throw new Error('These tests create and remove admin users and customers: run them in /tmp/magento (Hersir, CI), or set LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES=1 for an isolated development shop');
         }
         const marker = createMarker();

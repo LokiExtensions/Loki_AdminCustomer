@@ -16,7 +16,7 @@ use Magento\Wishlist\Model\Wishlist;
 
 require getcwd().'/app/bootstrap.php';
 
-[, $customerId, $storeId, $marker] = $_SERVER['argv'];
+[, $customerId, $storeId, $marker] = $_SERVER['argv'] ?? [];
 $objectManager = Bootstrap::create(getcwd(), $_SERVER)->getObjectManager();
 $objectManager->get(State::class)->setAreaCode(Area::AREA_ADMINHTML);
 
