@@ -16,7 +16,7 @@ export type CustomerFixture = {
 
 export const test = base.extend<{fixture: CustomerFixture}>({
     fixture: async ({}, use) => {
-        if (process.env.LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES !== '1') {
+        if (process.env.LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES !== '1' && process.env.GITHUB_ACTIONS !== 'true') {
             throw new Error('Set LOKI_ADMIN_CUSTOMER_ALLOW_FIXTURES=1 only for an isolated development shop');
         }
         const marker = createMarker();
