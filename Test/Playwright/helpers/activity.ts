@@ -18,6 +18,9 @@ export function cleanupActivity(activity: Activity | undefined): void {
     sql(`DELETE FROM sales_order_grid WHERE increment_id = ${incrementId}`);
     sql(`DELETE FROM sales_order WHERE increment_id = ${incrementId}`);
     sql(`DELETE FROM review WHERE review_id = ${Number(activity.reviewId)}`);
+    const sku = sqlValue(activity.productName);
+    sql(`DELETE FROM inventory_source_item WHERE sku = ${sku}`);
+    sql(`DELETE FROM catalog_product_entity WHERE sku = ${sku}`);
 }
 
 export function countRows(table: 'quote_item' | 'wishlist_item', customerId: string): number {

@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 use Magento\Catalog\Api\ProductRepositoryInterface;
-use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
+use Magento\Catalog\Model\Product;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\State;
@@ -10,6 +10,7 @@ use Magento\Quote\Api\CartManagementInterface;
 use Magento\Quote\Api\CartRepositoryInterface;
 use Magento\Review\Model\Review;
 use Magento\Sales\Api\OrderRepositoryInterface;
+use Magento\Store\Model\StoreManagerInterface;
 use Magento\Wishlist\Model\Wishlist;
 
 require getcwd().'/app/bootstrap.php';
@@ -18,13 +19,19 @@ require getcwd().'/app/bootstrap.php';
 $objectManager = Bootstrap::create(BP, $_SERVER)->getObjectManager();
 $objectManager->get(State::class)->setAreaCode(Area::AREA_ADMINHTML);
 
-$collection = $objectManager->get(CollectionFactory::class)->create()
-    ->addAttributeToFilter('type_id', 'simple')
-    ->addAttributeToFilter('status', 1)
-    ->addAttributeToFilter('required_options', 0)
-    ->setPageSize(1);
-$product = $objectManager->get(ProductRepositoryInterface::class)
-    ->getById((int)$collection->getFirstItem()->getId(), false, (int)$storeId);
+$websiteId = $objectManager->get(StoreManagerInterface::class)->getStore((int)$storeId)->getWebsiteId();
+$newProduct = $objectManager->create(Product::class);
+$newProduct->setTypeId('simple')
+    ->setAttributeSetId($newProduct->getDefaultAttributeSetId())
+    ->setSku($marker.'Product')
+    ->setName($marker.'Product')
+    ->setPrice(10)
+    ->setStatus(1)
+    ->setVisibility(4)
+    ->setWebsiteIds([$websiteId])
+    ->setStockData(['qty' => 100, 'is_in_stock' => 1]);
+$products = $objectManager->get(ProductRepositoryInterface::class);
+$product = $products->getById((int)$products->save($newProduct)->getId(), false, (int)$storeId);
 
 $carts = $objectManager->get(CartRepositoryInterface::class);
 $createCart = static function () use ($objectManager, $carts, $product, $customerId, $storeId) {

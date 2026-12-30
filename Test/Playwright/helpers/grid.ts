@@ -61,6 +61,10 @@ export async function lokiSearch(page: Page, keyword: string): Promise<void> {
     await expect(lokiGrid(page).locator('#grid-search')).toHaveValue(keyword);
 }
 
+function sortDirection(className: string): string {
+    return (className.match(/_(ascend|descend)/) || [''])[0];
+}
+
 export async function lokiSort(page: Page, column: string, direction: 'ASC' | 'DESC'): Promise<void> {
     const header = lokiGrid(page).locator(`th[data-column="${column}"]`);
     for (let i = 0; i < 2; i++) {
@@ -69,6 +73,8 @@ export async function lokiSort(page: Page, column: string, direction: 'ASC' | 'D
             return;
         }
         await lokiUpdate(page, () => header.click());
+        await expect.poll(async () => sortDirection(await header.getAttribute('class') || ''))
+            .not.toBe(sortDirection(className));
     }
 }
 
