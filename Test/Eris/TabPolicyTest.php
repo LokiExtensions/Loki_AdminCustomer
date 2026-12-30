@@ -2,7 +2,7 @@
 
 namespace Loki\AdminCustomer\Test\Eris;
 
-use Eris\Generator;
+use Eris\Generators;
 use Eris\TestTrait;
 use Loki\AdminCustomer\Model\TabPolicy;
 use Magento\Framework\AuthorizationInterface;
@@ -22,7 +22,7 @@ class TabPolicyTest extends TestCase
             static fn (string $resource): bool => $resource !== 'Magento_Customer::manage'
         );
         $policy = new TabPolicy($modules, $authorization);
-        $this->forAll(Generator\int())->then(static function (int $id) use ($policy): void {
+        $this->forAll(Generators::int())->then(static function (int $id) use ($policy): void {
             self::assertSame([], $policy->getTabs($id));
             self::assertFalse($policy->isAllowed('wishlist', $id));
         });
@@ -35,7 +35,7 @@ class TabPolicyTest extends TestCase
         $authorization = $this->createMock(AuthorizationInterface::class);
         $authorization->method('isAllowed')->willReturn(true);
         $policy = new TabPolicy($modules, $authorization);
-        $this->forAll(Generator\choose(-1000000, 0))->then(static function (int $id) use ($policy): void {
+        $this->forAll(Generators::choose(-1000000, 0))->then(static function (int $id) use ($policy): void {
             self::assertSame(['account'], array_keys($policy->getTabs($id)));
         });
     }

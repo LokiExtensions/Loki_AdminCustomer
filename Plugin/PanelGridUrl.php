@@ -2,10 +2,16 @@
 
 namespace Loki\AdminCustomer\Plugin;
 
+use Loki\AdminCustomer\Model\TabPolicy;
 use Magento\Backend\Block\Widget\Grid;
 
 class PanelGridUrl
 {
+    public function __construct(
+        private readonly TabPolicy $tabPolicy
+    ) {
+    }
+
     public function afterGetGridUrl(Grid $subject, string $result): string
     {
         $request = $subject->getRequest();
@@ -13,7 +19,7 @@ class PanelGridUrl
             return $result;
         }
         $tab = (string)$request->getParam('tab');
-        if (!in_array($tab, ['orders', 'cart', 'newsletter', 'wishlist', 'reviews'], true)) {
+        if ($tab === 'view' || !$this->tabPolicy->isPanel($tab)) {
             return $result;
         }
         return $subject->getUrl('loki_customer/panel/load', [

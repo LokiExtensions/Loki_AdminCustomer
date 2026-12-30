@@ -50,11 +50,6 @@ class CustomerPage extends Template
     public function getPanelHtml(): string
     {
         $tab = $this->getSelectedTab();
-        if (in_array($tab, ['account', 'addresses'], true)
-            || !$this->tabPolicy->isAllowed($tab, $this->getCustomerId())
-        ) {
-            return '';
-        }
         try {
             return $this->nativePanel->render($tab, $this->getCustomerId());
         } catch (\Exception $exception) {

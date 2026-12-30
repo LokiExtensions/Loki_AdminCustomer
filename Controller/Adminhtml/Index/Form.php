@@ -49,14 +49,15 @@ class Form extends Action implements HttpGetActionInterface
         if ($customerId > 0 && $this->tabPolicy->canLogin()) {
             $resultPage->addHandle('loginascustomer_confirmation_popup');
         }
-        if ($customerId < 1) {
-            $resultPage->getLayout()->unsetElement('loki_customer.address.grid');
+        $layout = $resultPage->getLayout();
+        if ($customerId < 1 || $this->tabPolicy->isPanel($tab)) {
+            $layout->unsetElement('loki_customer.address.grid');
         }
         if ($tab !== 'account') {
-            $resultPage->getLayout()->unsetElement('loki_customer.form');
+            $layout->unsetElement('loki_customer.form');
         }
-        if (!in_array($tab, ['account', 'addresses'], true)) {
-            $resultPage->getLayout()->unsetElement('loki_customer.address.grid');
+        if (!$this->tabPolicy->isPanel($tab)) {
+            $layout->unsetElement('loki_customer.panel');
         }
 
         $resultPage->setActiveMenu('Loki_AdminCustomer::customers');

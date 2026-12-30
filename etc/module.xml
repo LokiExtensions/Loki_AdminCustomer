@@ -5,6 +5,9 @@
             <module name="Loki_AdminComponents"/>
             <module name="Magento_Backend"/>
             <module name="Magento_Customer"/>
+            <module name="Magento_Newsletter"/>
+            <module name="Magento_Store"/>
+            <module name="Magento_Ui"/>
         </sequence>
     </module>
 </config>

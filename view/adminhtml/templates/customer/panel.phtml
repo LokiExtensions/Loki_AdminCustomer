@@ -5,11 +5,10 @@ use Magento\Framework\Escaper;
 
 /** @var CustomerPage $block */
 /** @var Escaper $escaper */
+
+$tab = $block->getSelectedTab();
 ?>
-<?php if (!in_array($block->getSelectedTab(), ['account', 'addresses'], true)): ?>
-    <section data-customer-panel="<?= $escaper->escapeHtmlAttr($block->getSelectedTab()) ?>"
-             aria-label="<?= $escaper->escapeHtmlAttr(__($block->getTabs()[$block->getSelectedTab()] ?? '')) ?>">
-        <h2><?= $escaper->escapeHtml(__($block->getTabs()[$block->getSelectedTab()] ?? '')) ?></h2>
-        <?= $block->getPanelHtml() ?>
-    </section>
-<?php endif; ?>
+<section data-customer-panel="<?= $escaper->escapeHtmlAttr($tab) ?>" aria-labelledby="customer-panel-title">
+    <h2 id="customer-panel-title"><?= $escaper->escapeHtml($block->getTabs()[$tab] ?? '') ?></h2>
+    <?= $block->getPanelHtml() ?>
+</section>

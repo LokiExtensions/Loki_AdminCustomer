@@ -3,6 +3,7 @@
 namespace Loki\AdminCustomer\Test\Integration\Controller\Adminhtml\Index;
 
 use Magento\Customer\Model\Customer;
+use Magento\Customer\Model\ResourceModel\Attribute as AttributeResource;
 use Magento\Customer\Setup\CustomerSetupFactory;
 use Magento\Customer\Test\Fixture\Customer as CustomerFixture;
 use Magento\Framework\Data\Form\FormKey;
@@ -78,7 +79,8 @@ class MultiWebsiteFormTest extends AbstractBackendController
             'user_defined' => true,
         ]);
         $attribute = $setup->getEavConfig()->getAttribute(Customer::ENTITY, 'loki_loyalty_code');
-        $attribute->setData('used_in_forms', ['adminhtml_customer'])->save();
+        $attribute->setData('used_in_forms', ['adminhtml_customer']);
+        $this->_objectManager->get(AttributeResource::class)->save($attribute);
 
         try {
             $this->dispatch('backend/loki_customer/index/form/id/'.$customer->getId());

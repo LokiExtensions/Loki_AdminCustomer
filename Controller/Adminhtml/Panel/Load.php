@@ -38,9 +38,7 @@ class Load extends Action implements HttpGetActionInterface, HttpPostActionInter
         $request = $this->getRequest();
         $customerId = (int)$request->getParam('id');
         $tab = (string)$request->getParam('tab');
-        if (!$this->tabPolicy->isAllowed($tab, $customerId)
-            || in_array($tab, ['account', 'addresses'], true)
-        ) {
+        if (!$this->tabPolicy->isAllowed($tab, $customerId) || !$this->tabPolicy->isPanel($tab)) {
             return $this->response(403, (string)__('You are not authorized to access this customer section.'));
         }
         try {
@@ -52,7 +50,6 @@ class Load extends Action implements HttpGetActionInterface, HttpPostActionInter
                 }
                 $itemId = (int)$request->getParam('delete');
                 $this->ownership->validate($tab, $itemId, $customerId);
-                $request->setParam('delete', $itemId);
                 $request->setParam('loki_customer_panel', 1);
                 return $this->forwardFactory->create()->setModule('customer')->setController('index')->forward($tab);
             }

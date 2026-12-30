@@ -13,9 +13,11 @@ use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Catalog\Test\Fixture\Product as ProductFixture;
 use Magento\Framework\DataObject;
 use Magento\Framework\Data\Form\FormKey;
+use Magento\Review\Model\ResourceModel\Review as ReviewResource;
 use Magento\Review\Model\Review;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Wishlist\Model\Item;
+use Magento\Wishlist\Model\ResourceModel\Wishlist as WishlistResource;
 use Magento\Wishlist\Model\Wishlist;
 
 /**
@@ -166,7 +168,7 @@ class LoadTest extends AbstractBackendController
         $product = $this->_objectManager->get(ProductRepositoryInterface::class)->getById($productId);
         $wishlist = $this->_objectManager->create(Wishlist::class)->loadByCustomerId($customerId, true);
         $item = $wishlist->addNewItem($product, new DataObject(['qty' => 1]), true);
-        $wishlist->save();
+        $this->_objectManager->get(WishlistResource::class)->save($wishlist);
 
         return (int)$item->getId();
     }
@@ -184,6 +186,7 @@ class LoadTest extends AbstractBackendController
             ->setCustomerId($customerId)
             ->setStoreId($storeId)
             ->setStores([$storeId])
-            ->save();
+            ;
+        $this->_objectManager->get(ReviewResource::class)->save($review);
     }
 }

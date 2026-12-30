@@ -7,6 +7,7 @@ use Magento\Framework\Acl\Builder;
 use Magento\Framework\Data\Form\FormKey;
 use Magento\Newsletter\Model\Subscriber;
 use Magento\Newsletter\Model\SubscriberFactory;
+use Magento\Newsletter\Model\SubscriptionManagerInterface;
 use Magento\TestFramework\Fixture\DataFixture;
 use Magento\TestFramework\Fixture\DataFixtureStorageManager;
 use Magento\TestFramework\Fixture\DbIsolation;
@@ -39,12 +40,9 @@ class SaveTest extends AbstractBackendController
     public function testUnsubscribeUsesTheCustomerWebsite(): void
     {
         $customer = DataFixtureStorageManager::getStorage()->get('customer');
-        $this->_objectManager->create(SubscriberFactory::class)->create()
-            ->setCustomerId($customer->getId())
-            ->setStoreId($customer->getStoreId())
-            ->setSubscriberEmail($customer->getEmail())
-            ->setSubscriberStatus(Subscriber::STATUS_SUBSCRIBED)
-            ->save();
+        $this->_objectManager->get(SubscriptionManagerInterface::class)
+            ->subscribeCustomer((int)$customer->getId(), (int)$customer->getStoreId());
+        self::assertTrue($this->subscriber()->isSubscribed());
         $this->postSubscription('0');
         self::assertFalse($this->subscriber()->isSubscribed());
     }

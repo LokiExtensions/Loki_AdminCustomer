@@ -7,6 +7,8 @@ use Magento\Framework\Module\Manager;
 
 class TabPolicy
 {
+    private const PANEL_TABS = ['view', 'orders', 'cart', 'newsletter', 'wishlist', 'reviews'];
+
     public function __construct(
         private readonly Manager $modules,
         private readonly AuthorizationInterface $authorization
@@ -54,6 +56,11 @@ class TabPolicy
     public function isAllowed(string $tab, int $customerId): bool
     {
         return isset($this->getTabs($customerId)[$tab]);
+    }
+
+    public function isPanel(string $tab): bool
+    {
+        return in_array($tab, self::PANEL_TABS, true);
     }
 
     public function canLogin(): bool
