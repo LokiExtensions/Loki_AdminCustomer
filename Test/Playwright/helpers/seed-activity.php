@@ -6,6 +6,7 @@ use Magento\Framework\App\Area;
 use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\State;
 use Magento\Framework\DataObject;
+use Magento\Framework\Indexer\IndexerRegistry;
 use Magento\Quote\Api\CartManagementInterface;
 use Magento\Quote\Api\CartRepositoryInterface;
 use Magento\Review\Model\Review;
@@ -31,7 +32,11 @@ $newProduct->setTypeId('simple')
     ->setWebsiteIds([$websiteId])
     ->setStockData(['qty' => 100, 'is_in_stock' => 1]);
 $products = $objectManager->get(ProductRepositoryInterface::class);
-$product = $products->getById((int)$products->save($newProduct)->getId(), false, (int)$storeId);
+$productId = (int)$products->save($newProduct)->getId();
+foreach (['cataloginventory_stock', 'inventory', 'catalog_product_price'] as $indexer) {
+    $objectManager->get(IndexerRegistry::class)->get($indexer)->reindexAll();
+}
+$product = $products->getById($productId, false, (int)$storeId, true);
 
 $carts = $objectManager->get(CartRepositoryInterface::class);
 $createCart = static function () use ($objectManager, $carts, $product, $customerId, $storeId) {
